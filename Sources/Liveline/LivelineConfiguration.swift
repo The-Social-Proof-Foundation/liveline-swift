@@ -11,6 +11,8 @@ public struct LivelineChartAppearance {
     public var valueMomentumColor: Bool
     public var emptyText: String
     public var padding: LivelinePadding
+    /// The hairline drawn between the plot and the time labels.
+    public var showsTimeAxisRule: Bool
 
     public init(
         theme: LivelineThemeMode = .dark,
@@ -20,7 +22,8 @@ public struct LivelineChartAppearance {
         showValue: Bool = false,
         valueMomentumColor: Bool = false,
         emptyText: String = LivelineLocalizedDefaults.emptyText,
-        padding: LivelinePadding = LivelinePadding()
+        padding: LivelinePadding = LivelinePadding(),
+        showsTimeAxisRule: Bool = true
     ) {
         self.theme = theme
         self.style = .standard
@@ -31,6 +34,7 @@ public struct LivelineChartAppearance {
         self.valueMomentumColor = valueMomentumColor
         self.emptyText = emptyText
         self.padding = padding
+        self.showsTimeAxisRule = showsTimeAxisRule
     }
 
     public init(
@@ -42,7 +46,8 @@ public struct LivelineChartAppearance {
         showValue: Bool = false,
         valueMomentumColor: Bool = false,
         emptyText: String = LivelineLocalizedDefaults.emptyText,
-        padding: LivelinePadding = LivelinePadding()
+        padding: LivelinePadding = LivelinePadding(),
+        showsTimeAxisRule: Bool = true
     ) {
         self.theme = theme
         self.style = style
@@ -53,6 +58,7 @@ public struct LivelineChartAppearance {
         self.valueMomentumColor = valueMomentumColor
         self.emptyText = emptyText
         self.padding = padding
+        self.showsTimeAxisRule = showsTimeAxisRule
     }
 }
 
@@ -107,19 +113,22 @@ public struct LivelineChartViewport {
     /// extent of the data caps it further. Only consulted when
     /// ``LivelineChartInteraction/zoomAndPan`` is on.
     public var maximumZoomOut: Double
+    public var minimumValueSpan: Double?
 
     public init(
         window: TimeInterval = 30,
         windows: [LivelineWindowOption] = [],
         exaggerate: Bool = false,
         minimumSpan: TimeInterval? = nil,
-        maximumZoomOut: Double = LivelineViewportLimits.defaultMaximumZoomOut
+        maximumZoomOut: Double = LivelineViewportLimits.defaultMaximumZoomOut,
+        minimumValueSpan: Double? = nil
     ) {
         self.window = window
         self.windows = windows
         self.exaggerate = exaggerate
         self.minimumSpan = minimumSpan
         self.maximumZoomOut = maximumZoomOut
+        self.minimumValueSpan = minimumValueSpan
     }
 }
 
@@ -507,6 +516,10 @@ extension LivelineChartConfiguration {
     public var scrub: Bool { get { interaction.scrub } set { interaction.scrub = newValue } }
     public var showsTooltipOnHover: Bool { get { interaction.showsTooltipOnHover } set { interaction.showsTooltipOnHover = newValue } }
     public var exaggerate: Bool { get { viewport.exaggerate } set { viewport.exaggerate = newValue } }
+    public var minimumValueSpan: Double? {
+        get { viewport.minimumValueSpan }
+        set { viewport.minimumValueSpan = newValue }
+    }
     /// Enables pinch-to-zoom and drag-to-pan. Set through this property or the
     /// ``LivelineChartInteraction`` group; the frozen flat initializers do not
     /// take it.
@@ -540,6 +553,7 @@ extension LivelineChartConfiguration {
     public var lerpSpeed: Double { get { motion.lerpSpeed } set { motion.lerpSpeed = newValue } }
     public var randomSeed: UInt32? { get { effects.randomSeed } set { effects.randomSeed = newValue } }
     public var padding: LivelinePadding { get { appearance.padding } set { appearance.padding = newValue } }
+    public var showsTimeAxisRule: Bool { get { appearance.showsTimeAxisRule } set { appearance.showsTimeAxisRule = newValue } }
     public var lineMode: Bool { get { interaction.lineMode } set { interaction.lineMode = newValue } }
     public var seriesToggleCompact: Bool { get { interaction.seriesToggleCompact } set { interaction.seriesToggleCompact = newValue } }
     public var seriesLegendSide: LivelineLegendSide { get { interaction.seriesLegendSide } set { interaction.seriesLegendSide = newValue } }

@@ -208,6 +208,18 @@ enum LivelineMath {
         )
     }
 
+    static func widened(_ range: ClosedRange<Double>, toMinimumSpan minimumSpan: Double?) -> ClosedRange<Double> {
+        guard let minimumSpan, minimumSpan.isFinite, minimumSpan > 0 else { return range }
+        let span = range.upperBound - range.lowerBound
+        guard span.isFinite, span < minimumSpan else { return range }
+        let mid = (range.lowerBound + range.upperBound) / 2
+        return LivelineScalar.nondegenerateRange(
+            lower: mid - minimumSpan / 2,
+            upper: mid + minimumSpan / 2,
+            fallback: range
+        )
+    }
+
     static func computeCandleRange(
         candles: [LivelineCandle],
         liveCandle: LivelineCandle?,

@@ -42,4 +42,17 @@ final class LivelinePriceRangeTests: XCTestCase {
             XCTAssertGreaterThan(LivelineScalar.valueSpan(lower: price, upper: price), 0)
         }
     }
+
+    func testMinimumValueSpanWidensSmallMovesAroundTheirMiddle() {
+        let tight = 47.07...47.11
+        let widened = LivelineMath.widened(tight, toMinimumSpan: 0.47)
+        XCTAssertEqual(widened.upperBound - widened.lowerBound, 0.47, accuracy: 1e-9)
+        XCTAssertEqual((widened.lowerBound + widened.upperBound) / 2, 47.09, accuracy: 1e-9)
+    }
+
+    func testMinimumValueSpanLeavesWideRangesAndNilAlone() {
+        XCTAssertEqual(LivelineMath.widened(0...47.09, toMinimumSpan: 0.47), 0...47.09)
+        XCTAssertEqual(LivelineMath.widened(47.07...47.11, toMinimumSpan: nil), 47.07...47.11)
+        XCTAssertEqual(LivelineMath.widened(47.07...47.11, toMinimumSpan: .nan), 47.07...47.11)
+    }
 }

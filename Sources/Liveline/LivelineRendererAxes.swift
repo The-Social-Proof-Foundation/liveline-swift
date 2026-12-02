@@ -190,16 +190,19 @@ extension LivelineRenderer {
         textScale: LivelineTextScale,
         alpha: Double,
         fadeEffects: Bool,
-        deltaTime: TimeInterval
+        deltaTime: TimeInterval,
+        drawsRule: Bool = true
     ) {
         guard alpha > 0.01, layout.size.width > 180 else { return }
         var layer = context
         layer.opacity *= alpha
 
-        var axis = Path()
-        axis.move(to: CGPoint(x: layout.plotLeftX, y: layout.bottomY))
-        axis.addLine(to: CGPoint(x: layout.rightX, y: layout.bottomY))
-        layer.stroke(axis, with: .color(palette.gridLine), lineWidth: 1)
+        if drawsRule {
+            var axis = Path()
+            axis.move(to: CGPoint(x: layout.plotLeftX, y: layout.bottomY))
+            axis.addLine(to: CGPoint(x: layout.rightX, y: layout.bottomY))
+            layer.stroke(axis, with: .color(palette.gridLine), lineWidth: 1)
+        }
 
         var interval = niceTimeInterval(window)
         let pxPerSecond = layout.chartWidth / CGFloat(max(window, 0.001))

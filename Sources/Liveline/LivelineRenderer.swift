@@ -370,7 +370,8 @@ enum LivelineRenderer {
                     fadeEffects: config.fadeEffects
                 ),
                 fadeEffects: config.fadeEffects,
-                deltaTime: dt
+                deltaTime: dt,
+                drawsRule: config.showsTimeAxisRule
             )
         }
 
@@ -570,11 +571,14 @@ extension LivelineRenderer {
             )
         }
 
-        let range = LivelineMath.computeRange(
-            points: renderData.rangePoints,
-            currentValue: smoothValue,
-            referenceValue: config.referenceLine?.value,
-            exaggerate: config.exaggerate
+        let range = LivelineMath.widened(
+            LivelineMath.computeRange(
+                points: renderData.rangePoints,
+                currentValue: smoothValue,
+                referenceValue: config.referenceLine?.value,
+                exaggerate: config.exaggerate
+            ),
+            toMinimumSpan: config.minimumValueSpan
         )
         return rangeIncludingActivePoint(
             range,
