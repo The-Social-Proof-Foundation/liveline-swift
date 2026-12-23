@@ -1,5 +1,6 @@
 import CoreGraphics
 import Foundation
+import SwiftUI
 
 public struct LivelineChartAppearance {
     public var theme: LivelineThemeMode
@@ -13,6 +14,9 @@ public struct LivelineChartAppearance {
     public var padding: LivelinePadding
     /// The hairline drawn between the plot and the time labels.
     public var showsTimeAxisRule: Bool
+    /// Font of the value and time axis labels, or `nil` for the built-in monospaced one.
+    /// A custom font does its own Dynamic Type scaling.
+    public var axisLabelFont: Font?
 
     public init(
         theme: LivelineThemeMode = .dark,
@@ -554,6 +558,9 @@ extension LivelineChartConfiguration {
     public var randomSeed: UInt32? { get { effects.randomSeed } set { effects.randomSeed = newValue } }
     public var padding: LivelinePadding { get { appearance.padding } set { appearance.padding = newValue } }
     public var showsTimeAxisRule: Bool { get { appearance.showsTimeAxisRule } set { appearance.showsTimeAxisRule = newValue } }
+    /// Font of the value and time axis labels. Set through this property or the
+    /// ``LivelineChartAppearance`` group; the initializers do not take it.
+    public var axisLabelFont: Font? { get { appearance.axisLabelFont } set { appearance.axisLabelFont = newValue } }
     public var lineMode: Bool { get { interaction.lineMode } set { interaction.lineMode = newValue } }
     public var seriesToggleCompact: Bool { get { interaction.seriesToggleCompact } set { interaction.seriesToggleCompact = newValue } }
     public var seriesLegendSide: LivelineLegendSide { get { interaction.seriesLegendSide } set { interaction.seriesLegendSide = newValue } }

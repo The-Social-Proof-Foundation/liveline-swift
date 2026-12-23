@@ -65,6 +65,10 @@ extension LivelineRenderer {
         }
     }
 
+    private static func axisLabelFont(state: LivelineRenderState, textScale: LivelineTextScale) -> Font {
+        state.axisLabelFont ?? textScale.font(11, weight: .regular, design: .monospaced)
+    }
+
     static func drawGrid(
         context: inout GraphicsContext,
         layout: LivelineLayout,
@@ -174,7 +178,7 @@ extension LivelineRenderer {
                     ),
                     anchor: layout.isRTL ? .trailing : .leading,
                     color: palette.gridLabel,
-                    font: textScale.font(11, weight: .regular, design: .monospaced)
+                    font: axisLabelFont(state: state, textScale: textScale)
                 )
             }
         }
@@ -264,7 +268,7 @@ extension LivelineRenderer {
             if let measured = label.measuredWidth {
                 width = measured
             } else {
-                let font = textScale.font(11, weight: .regular, design: .monospaced)
+                let font = axisLabelFont(state: state, textScale: textScale)
                 width = measureText(label.text, context: layer, font: font).width
                 state.timeAxisLabels[key]?.measuredWidth = width
             }
@@ -301,7 +305,7 @@ extension LivelineRenderer {
                 at: CGPoint(x: label.x, y: layout.bottomY + 15),
                 anchor: .center,
                 color: palette.timeLabel,
-                font: textScale.font(11, weight: .regular, design: .monospaced)
+                font: axisLabelFont(state: state, textScale: textScale)
             )
         }
     }

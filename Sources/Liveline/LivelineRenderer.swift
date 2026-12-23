@@ -67,6 +67,7 @@ enum LivelineRenderer {
 
         state.settlesTransitionsImmediately = input.motion.settlesImmediately
         state.adoptTextScale(input.textScale)
+        state.adoptAxisLabelFont(input.configuration.axisLabelFont)
         let textScale = input.textScale
         let config = input.configuration
         let palette = state.palette(accent: input.accent, mode: config.theme, lineWidth: config.lineWidth)

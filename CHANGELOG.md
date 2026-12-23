@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Adds `axisLabelFont` to the chart configuration, for axis labels in the host app's font.
+
 ## 0.7.0 - 2026-08-09
 
 - Improves chart legibility with higher-contrast grid, reference, and time-axis

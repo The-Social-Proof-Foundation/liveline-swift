@@ -63,6 +63,7 @@ final class LivelineRenderState: ObservableObject {
     /// Every cached text measurement was taken at this scale; a Dynamic Type
     /// change invalidates them all.
     private(set) var textScale: LivelineTextScale = .standard
+    private(set) var axisLabelFont: Font?
     private var preparedChartKey: LivelinePreparedChartKey?
     private var preparedChartCache: LivelinePreparedChart?
     private var waterfallKey: LivelineWaterfallKey?
@@ -99,6 +100,14 @@ final class LivelineRenderState: ObservableObject {
         guard scale != textScale else { return }
         textScale = scale
         legendGutterCache.removeAll(keepingCapacity: true)
+        for key in timeAxisLabels.keys {
+            timeAxisLabels[key]?.measuredWidth = nil
+        }
+    }
+
+    func adoptAxisLabelFont(_ font: Font?) {
+        guard font != axisLabelFont else { return }
+        axisLabelFont = font
         for key in timeAxisLabels.keys {
             timeAxisLabels[key]?.measuredWidth = nil
         }
